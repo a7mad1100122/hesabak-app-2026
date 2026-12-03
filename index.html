@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#176b55"><meta name="description" content="حسابك - إدارة الأجور والمستحقات بسهولة">
+<title>حسابك | HESABAK</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--green:#176b55;--green2:#e8f4ef;--bg:#f5f7f6;--ink:#17231f;--muted:#718078;--line:#e4eae6;--card:#fff;--red:#c44949}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0}
+header{background:var(--green);color:white;padding:22px max(18px,calc((100vw - 760px)/2));padding-bottom:26px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:25px;font-weight:800}.sub{opacity:.82;font-size:13px;margin-top:3px}
+select.lang{background:#ffffff20;color:white;border:1px solid #ffffff55;border-radius:10px;padding:8px}select.lang option{color:#17231f}
+main{max-width:760px;margin:-12px auto 40px;padding:0 15px}.balance{background:var(--card);border-radius:18px;padding:18px;box-shadow:0 7px 25px #163c2b0d}
+.small{color:var(--muted);font-size:13px}.amount{font-size:30px;font-weight:800;margin:6px 0}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:13px}.stat{background:var(--green2);border-radius:12px;padding:12px}.stat b{display:block;font-size:18px;margin-top:4px}
+.tabs{display:flex;gap:7px;overflow:auto;margin:17px 0}.tab{background:#e9efec;color:#40534a;padding:10px 14px;border-radius:11px;white-space:nowrap}.tab.active{background:var(--green);color:white}
+.panel{display:none}.panel.active{display:block}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}.card h2{font-size:17px;margin:0 0 13px}
+label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}input,select.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);outline-color:var(--green)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{background:var(--green);color:white;padding:12px 16px;border-radius:10px;font-weight:650}.btn.light{background:var(--green2);color:var(--green)}.btn.danger{background:#fff0f0;color:var(--red)}.btn.full{width:100%;margin-top:13px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item strong{display:block}.item small{color:var(--muted)}.actions{display:flex;gap:6px}.actions button{padding:7px 9px;border-radius:8px}
+.result{font-size:22px;font-weight:800;color:var(--green);margin-top:14px}.empty{text-align:center;color:var(--muted);padding:20px 5px;font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
+@media(min-width:600px){main{padding:0 20px}.balance{padding:22px}.card{padding:20px}}
+</style></head>
+<body>
+<header><div class="top"><div><div class="brand">حسابك <span style="font-size:14px;font-weight:500;opacity:.8">HESABAK</span></div><div class="sub" data-i="tag">إدارة الأجور والحسابات بسهولة</div></div><select class="lang" id="lang"><option value="ar">العربية</option><option value="en">English</option></select></div></header>
+<main>
+<section class="balance"><div class="small" data-i="total">إجمالي المستحقات المسجلة</div><div class="amount" id="total">0.00 ₪</div><div class="stats"><div class="stat"><span class="small" data-i="workers">عدد العمال</span><b id="workerCount">0</b></div><div class="stat"><span class="small" data-i="records">عدد الحسابات</span><b id="recordCount">0</b></div></div></section>
+<nav class="tabs"><button class="tab active" data-tab="salary" data-i="salaryTab">حساب الأجر</button><button class="tab" data-tab="workers" data-i="workersTab">العمال</button><button class="tab" data-tab="split" data-i="splitTab">تقسيم مبلغ</button><button class="tab" data-tab="settings" data-i="settingsTab">الإعدادات</button></nav>
+<section class="panel active" id="salary">
+<div class="card"><h2 data-i="salaryTitle">احسب مستحقات عامل</h2>
+<label data-i="workerName">اسم العامل</label><input id="workerName" placeholder="مثلاً: أحمد">
+<div class="row"><div><label data-i="days">عدد أيام العمل</label><input id="days" type="number" min="0" step="0.5" value="26"></div><div><label data-i="daily">الأجرة اليومية</label><input id="daily" type="number" min="0" step="0.01" value="100"></div></div>
+<div class="row"><div><label data-i="bonus">إضافات / مكافآت</label><input id="bonus" type="number" min="0" step="0.01" value="0"></div><div><label data-i="deduct">خصومات / سلف</label><input id="deduct" type="number" min="0" step="0.01" value="0"></div></div>
+<div class="result" id="salaryResult">2,600.00 ₪</div><button class="btn full" id="saveSalary" data-i="save">حفظ الحساب</button></div>
+<div class="card"><h2 data-i="recent">آخر الحسابات</h2><div id="records"></div></div>
+</section>
+<section class="panel" id="workers"><div class="card"><h2 data-i="workersTitle">قائمة العمال</h2><div class="row"><input id="newWorker" data-ph="workerPlaceholder" placeholder="اسم العامل"><button class="btn" id="addWorker" data-i="add">إضافة عامل</button></div><div id="workerList"></div></div></section>
+<section class="panel" id="split"><div class="card"><h2 data-i="splitTitle">تقسيم مبلغ بالتساوي</h2><label data-i="amount">المبلغ الإجمالي</label><input id="splitAmount" type="number" min="0" value="1000"><label data-i="people">عدد الأشخاص</label><input id="people" type="number" min="1" value="4"><div class="result" id="splitResult">250.00 ₪</div><p class="small" data-i="splitHint">احسب نصيب كل شخص عند تقسيم المبلغ بالتساوي.</p></div></section>
+<section class="panel" id="settings"><div class="card"><h2 data-i="settingsTitle">إعدادات التطبيق</h2><label data-i="currency">العملة</label><select class="field" id="currency"><option value="₪">شيكل (₪)</option><option value="$">دولار ($)</option><option value="€">يورو (€)</option><option value="د.أ">دينار أردني (د.أ)</option><option value="ر.س">ريال سعودي (ر.س)</option><option value="£">جنيه إسترليني (£)</option></select><p class="small" data-i="localNote">بياناتك محفوظة على هذا الجهاز فقط في هذه النسخة التجريبية.</p><button class="btn danger full" id="clear" data-i="clear">حذف جميع البيانات</button></div></section>
+<footer>حسابك HESABAK · <span data-i="version">نسخة تجريبية أولية</span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let state=JSON.parse(localStorage.getItem('hesabak')||'{"workers":[],"records":[],"currency":"₪","lang":"ar"}');
+const dict={
+ar:{tag:"إدارة الأجور والحسابات بسهولة",total:"إجمالي المستحقات المسجلة",workers:"عدد العمال",records:"عدد الحسابات",salaryTab:"حساب الأجر",workersTab:"العمال",splitTab:"تقسيم مبلغ",settingsTab:"الإعدادات",salaryTitle:"احسب مستحقات عامل",workerName:"اسم العامل",days:"عدد أيام العمل",daily:"الأجرة اليومية",bonus:"إضافات / مكافآت",deduct:"خصومات / سلف",save:"حفظ الحساب",recent:"آخر الحسابات",workersTitle:"قائمة العمال",workerPlaceholder:"اسم العامل",add:"إضافة عامل",splitTitle:"تقسيم مبلغ بالتساوي",amount:"المبلغ الإجمالي",people:"عدد الأشخاص",splitHint:"احسب نصيب كل شخص عند تقسيم المبلغ بالتساوي.",settingsTitle:"إعدادات التطبيق",currency:"العملة",localNote:"بياناتك محفوظة على هذا الجهاز فقط في هذه النسخة التجريبية.",clear:"حذف جميع البيانات",version:"نسخة تجريبية أولية",empty:"لا توجد بيانات بعد",remove:"حذف",saved:"تم حفظ الحساب",nameRequired:"اكتب اسم العامل أولاً",confirm:"هل تريد حذف جميع البيانات؟",daysLabel:"يوم",perDay:"لليوم"},
+en:{tag:"Manage wages and accounts easily",total:"Total recorded payments",workers:"Workers",records:"Saved records",salaryTab:"Wage",workersTab:"Workers",splitTab:"Split amount",settingsTab:"Settings",salaryTitle:"Calculate worker pay",workerName:"Worker name",days:"Work days",daily:"Daily rate",bonus:"Bonuses / additions",deduct:"Deductions / advances",save:"Save calculation",recent:"Recent calculations",workersTitle:"Workers list",workerPlaceholder:"Worker name",add:"Add worker",splitTitle:"Split amount equally",amount:"Total amount",people:"Number of people",splitHint:"Calculate each person's equal share.",settingsTitle:"App settings",currency:"Currency",localNote:"In this demo, your data is stored only on this device.",clear:"Delete all data",version:"Early preview",empty:"No data yet",remove:"Delete",saved:"Calculation saved",nameRequired:"Enter a worker name first",confirm:"Delete all data?",daysLabel:"days",perDay:"per day"}
+};
+function save(){localStorage.setItem('hesabak',JSON.stringify(state));render()}
+function money(n){return Number(n||0).toLocaleString(state.lang==='ar'?'en-US':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' '+state.currency}
+function tr(k){return dict[state.lang][k]}
+function render(){
+$('currency').value=state.currency;$('lang').value=state.lang;
+document.documentElement.lang=state.lang;document.documentElement.dir=state.lang==='ar'?'rtl':'ltr';
+document.querySelectorAll('[data-i]').forEach(el=>el.textContent=tr(el.dataset.i));
+document.querySelectorAll('[data-ph]').forEach(el=>el.placeholder=tr(el.dataset.ph));
+$('total').textContent=money(state.records.reduce((s,r)=>s+r.net,0));
+$('workerCount').textContent=state.workers.length;$('recordCount').textContent=state.records.length;
+$('records').innerHTML=state.records.length?state.records.slice().reverse().slice(0,8).map(r=>`<div class="item"><div><strong>${esc(r.name)}</strong><small>${r.days} ${tr('daysLabel')} · ${money(r.net)}</small></div><div class="actions"><button class="btn danger" data-delrec="${r.id}">${tr('remove')}</button></div></div>`).join(''):`<div class="empty">${tr('empty')}</div>`;
+$('workerList').innerHTML=state.workers.length?state.workers.map((w,i)=>`<div class="item"><strong>${esc(w)}</strong><div class="actions"><button class="btn danger" data-delworker="${i}">${tr('remove')}</button></div></div>`).join(''):`<div class="empty">${tr('empty')}</div>`;
+updateCalc();
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function calc(){let d=+$('days').value||0,rate=+$('daily').value||0,b=+$('bonus').value||0,x=+$('deduct').value||0;return Math.max(0,d*rate+b-x)}
+function updateCalc(){$('salaryResult').textContent=money(calc());let n=+$('people').value||1;$('splitResult').textContent=money((+$('splitAmount').value||0)/Math.max(1,n))}
+['days','daily','bonus','deduct','people','splitAmount'].forEach(id=>$(id).addEventListener('input',updateCalc));
+$('saveSalary').onclick=()=>{let name=$('workerName').value.trim();if(!name){alert(tr('nameRequired'));return}let rec={id:Date.now(),name,days:+$('days').value||0,net:calc()};state.records.push(rec);if(!state.workers.includes(name))state.workers.push(name);save();alert(tr('saved'))};
+$('addWorker').onclick=()=>{let n=$('newWorker').value.trim();if(n&&!state.workers.includes(n)){state.workers.push(n);$('newWorker').value='';save()}};
+document.addEventListener('click',e=>{if(e.target.dataset.delrec){state.records=state.records.filter(r=>r.id!==+e.target.dataset.delrec);save()}if(e.target.dataset.delworker!==undefined){state.workers.splice(+e.target.dataset.delworker,1);save()}});
+$('currency').onchange=e=>{state.currency=e.target.value;save()};
+$('lang').onchange=e=>{state.lang=e.target.value;save()};
+$('clear').onclick=()=>{if(confirm(tr('confirm'))){state.workers=[];state.records=[];save()}};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab))});
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
